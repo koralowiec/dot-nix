@@ -1,10 +1,14 @@
-{ pkgs, ... }:
+{ pkgs, pkgs-unstable, ... }:
 {
-  # Option from the upstream Handy flake's NixOS module
-  programs.handy.enable = true;
-
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages = [
+    pkgs-unstable.handy
     # Used by Handy to type text on Wayland
-    wtype
+    pkgs.wtype
   ];
+
+  # rdev grab() creates virtual input devices via /dev/uinput, which defaults
+  # to root-only. Mirrors the udev rule from Handy's upstream NixOS module.
+  services.udev.extraRules = ''
+    KERNEL=="uinput", GROUP="input", MODE="0660"
+  '';
 }

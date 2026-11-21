@@ -19,14 +19,9 @@
       url = "github:/kolide/nix-agent/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    handy = {
-      # Pinned to a release tag rather than main
-      url = "github:cjpais/Handy/v0.9.8";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  outputs = { self, catppuccin, handy, home-manager, kolide-launcher, nixpkgs, nixpkgs-unstable, ... }@inputs:
+  outputs = { self, catppuccin, home-manager, kolide-launcher, nixpkgs, nixpkgs-unstable, ... }@inputs:
   let 
     system = "x86_64-linux";
     pkgs-unstable = import nixpkgs-unstable {
@@ -93,7 +88,6 @@
           # }
 
           catppuccin.nixosModules.catppuccin
-          handy.nixosModules.default
         ];
       };
 
@@ -166,7 +160,6 @@
 
           catppuccin.nixosModules.catppuccin
 	  kolide-launcher.nixosModules.kolide-launcher
-	  handy.nixosModules.default
         ];
       };
     };
