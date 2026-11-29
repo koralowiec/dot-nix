@@ -24,6 +24,9 @@
     BusID "PCI:3:0:0"
   '';
 
+  # GPU monitor; installed here rather than globally because only microwave has an AMD GPU
+  environment.systemPackages = [ pkgs.amdgpu_top ];
+
   # Fix for audio crackling
   # https://discourse.nixos.org/t/strange-audio-issues-after-updating/57098/7
   services.pipewire = {

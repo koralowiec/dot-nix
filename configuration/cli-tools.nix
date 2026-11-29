@@ -4,6 +4,7 @@
   # regardless of whether home-manager is wired up for a given host.
   environment.systemPackages = with pkgs; [
     age
+    btop
     chezmoi
     file # needed by yazi
     gcc # nvim: treesitter parsers
