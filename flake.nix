@@ -15,13 +15,9 @@
     };
 
     catppuccin.url = "github:catppuccin/nix";
-    kolide-launcher = {
-      url = "github:/kolide/nix-agent/main";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  outputs = { self, catppuccin, home-manager, kolide-launcher, nixpkgs, nixpkgs-unstable, ... }@inputs:
+  outputs = { self, catppuccin, home-manager, nixpkgs, nixpkgs-unstable, ... }@inputs:
   let 
     system = "x86_64-linux";
     pkgs-unstable = import nixpkgs-unstable {
@@ -110,7 +106,6 @@
           ./configuration/gnome.nix
           ./configuration/gui-tools.nix
           ./configuration/handy.nix
-          # (import ./configuration/kolide.nix { inherit inputs; })
           ./configuration/laptop.nix
           ./configuration/locals.nix
           ./configuration/networking.nix
@@ -161,7 +156,6 @@
           # }
 
           catppuccin.nixosModules.catppuccin
-	  kolide-launcher.nixosModules.kolide-launcher
         ];
       };
     };
