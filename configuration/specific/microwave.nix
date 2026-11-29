@@ -27,6 +27,16 @@
   # GPU monitor; installed here rather than globally because only microwave has an AMD GPU
   environment.systemPackages = [ pkgs.amdgpu_top ];
 
+  # Ollama has no rocblas kernels for this GPU's gfx1032 target, so it would
+  # fall back to the CPU. Present it as the compatible gfx1030 instead. The
+  # override applies to every ROCm device, so restrict ollama to the dedicated
+  # GPU (device 0) and keep it away from the iGPU (gfx90c).
+  # Remove once ollama ships gfx1032 support.
+  services.ollama = {
+    rocmOverrideGfx = "10.3.0";
+    environmentVariables.HIP_VISIBLE_DEVICES = "0";
+  };
+
   # Fix for audio crackling
   # https://discourse.nixos.org/t/strange-audio-issues-after-updating/57098/7
   services.pipewire = {

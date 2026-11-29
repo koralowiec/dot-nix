@@ -55,6 +55,7 @@
           ./configuration/nix-conf.nix
           ./configuration/nixpkgs-config.nix
           ./configuration/orca-slicer.nix
+          (import ./configuration/ollama.nix { acceleration = "rocm"; })
           ./configuration/printer.nix
           ./configuration/steam.nix
           ./configuration/sway.nix
@@ -116,6 +117,7 @@
           ./configuration/nix-conf.nix
           ./configuration/nixpkgs-config.nix
           ./configuration/orca-slicer.nix
+          (import ./configuration/ollama.nix { })
           ./configuration/printer.nix
           ./configuration/sshd.nix
           ./configuration/sway.nix
