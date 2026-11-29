@@ -22,5 +22,10 @@
 
   # Trash and mounts in nemo; the GNOME module only enables it by default
   services.gvfs.enable = true;
-  xdg.mime.defaultApplications."inode/directory" = "nemo.desktop";
+  xdg.mime.defaultApplications = {
+    "inode/directory" = "nemo.desktop";
+    "x-scheme-handler/http" = "firefox.desktop";
+    "x-scheme-handler/https" = "firefox.desktop";
+    "text/html" = "firefox.desktop";
+  };
 }
