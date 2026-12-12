@@ -6,6 +6,7 @@
     description = "arek";
     extraGroups = [
       "docker"
+      "input"
       "libvirtd"
       "networkmanager"
       "wheel"
