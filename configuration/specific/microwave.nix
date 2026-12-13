@@ -16,6 +16,9 @@
   networking.enableIPv6 = false;
   boot.kernelParams = ["ipv6.disable=1"];
 
+  # Boot splash; also draws the LUKS passphrase prompt graphically
+  boot.plymouth.enable = true;
+
   # Configure video drivers for X server
   services.xserver.videoDrivers = [ "amdgpu" ];
   # Configure dedicated GPU as the first Device section for X server
