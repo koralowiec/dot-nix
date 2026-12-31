@@ -18,7 +18,13 @@ in
 
   # Disable IPv6
   networking.enableIPv6 = false;
-  boot.kernelParams = ["ipv6.disable=1"];
+  boot.kernelParams = [
+    "ipv6.disable=1"
+    # Log xHCI port status change events (raw PORTSC bits) to find out why the
+    # USB hub behind xhci 0a:00.4 randomly disconnects after resume from suspend.
+    # Remove once the cause is known.
+    "xhci_hcd.dyndbg=\"file xhci-ring.c +p\""
+  ];
 
   # Boot splash; also draws the LUKS passphrase prompt graphically
   boot.plymouth.enable = true;
