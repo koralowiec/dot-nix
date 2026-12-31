@@ -26,6 +26,8 @@ in
     "xhci_hcd.dyndbg=\"file xhci-ring.c +p\""
   ];
 
+  networking.firewall.allowedTCPPorts = [ 4096 ];
+
   # Boot splash; also draws the LUKS passphrase prompt graphically
   boot.plymouth.enable = true;
 
