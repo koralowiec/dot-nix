@@ -47,6 +47,7 @@
           ./configuration/handy.nix
           ./configuration/i3.nix
           ./configuration/locals.nix
+          ./configuration/netbird.nix
           ./configuration/networking.nix
           ./configuration/nix-conf.nix
           ./configuration/nixpkgs-config.nix
