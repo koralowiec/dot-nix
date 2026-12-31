@@ -1,4 +1,8 @@
 { config, pkgs, ... }:
+let
+  rocmOverrideGfx = "10.3.0";
+  rocmVisibleDevices = "0";
+in
 {
   imports = [ ];
 
@@ -26,17 +30,31 @@
     BusID "PCI:3:0:0"
   '';
 
-  # GPU monitor; installed here rather than globally because only microwave has an AMD GPU
-  environment.systemPackages = [ pkgs.amdgpu_top ];
+  # GPU monitor and ROCm tooling; installed here rather than globally because only microwave has an AMD GPU
+  environment.systemPackages = [
+    pkgs.amdgpu_top
+    pkgs.rocmPackages.rocminfo
+    pkgs.rocmPackages.rocm-smi
+    pkgs.rocmPackages.clr
+  ];
 
-  # Ollama has no rocblas kernels for this GPU's gfx1032 target, so it would
-  # fall back to the CPU. Present it as the compatible gfx1030 instead. The
-  # override applies to every ROCm device, so restrict ollama to the dedicated
-  # GPU (device 0) and keep it away from the iGPU (gfx90c).
-  # Remove once ollama ships gfx1032 support.
+  # Many ROCm tools look for the HIP runtime under /opt/rocm/hip
+  systemd.tmpfiles.rules = [
+    "L+ /opt/rocm/hip - - - - ${pkgs.rocmPackages.clr}"
+  ];
+
+  # ROCm has no rocblas kernels for this GPU's gfx1032 target (Ollama would
+  # fall back to the CPU), so present it as the compatible gfx1030 instead. The
+  # override applies to every ROCm device, so restrict ROCm programs to the
+  # dedicated GPU (device 0) and keep them away from the iGPU (gfx90c).
+  # Remove once ROCm ships gfx1032 support.
+  environment.sessionVariables = {
+    HSA_OVERRIDE_GFX_VERSION = rocmOverrideGfx;
+    HIP_VISIBLE_DEVICES = rocmVisibleDevices;
+  };
   services.ollama = {
-    rocmOverrideGfx = "10.3.0";
-    environmentVariables.HIP_VISIBLE_DEVICES = "0";
+    inherit rocmOverrideGfx;
+    environmentVariables.HIP_VISIBLE_DEVICES = rocmVisibleDevices;
   };
 
   # Fix for audio crackling
