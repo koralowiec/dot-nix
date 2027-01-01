@@ -5,7 +5,8 @@
   environment.systemPackages = with pkgs; [
     ghostty
     gnome-themes-extra # Adwaita-dark for GTK3 apps
-    nemo
+    file-roller
+    nemo-with-extensions # plain nemo has no "Extract Here"
     pavucontrol
     pkgs-unstable.vscode # unstable: stable nixpkgs lags behind VS Code releases
   ];

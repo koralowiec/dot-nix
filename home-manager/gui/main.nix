@@ -15,7 +15,6 @@ in
     brasero
     brave
     copyq
-    nemo
     xviewer
     evince
     firefox
